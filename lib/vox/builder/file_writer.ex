@@ -8,10 +8,14 @@ defmodule Vox.Builder.FileWriter do
 
   @spec write(Builder.t()) :: :ok
   def write(%Builder{clean: clean} = _opts) do
-    {:ok, output_dir} = Path.safe_relative(Application.get_env(:vox, :output_dir))
+    output_dir =
+      case Path.safe_relative(Application.get_env(:vox, :output_dir)) do
+        {:ok, output_dir} ->
+          output_dir
 
-    if String.starts_with?(output_dir, "/") || String.starts_with?(output_dir, ".."),
-      do: raise("For safety reasons, your output dir can't start with `/` or `..`")
+        :error ->
+          raise("For safety reasons, your output dir can't start with `/` or `..`")
+      end
 
     if clean do
       {:ok, removed} = File.rm_rf(output_dir)
