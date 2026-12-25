@@ -54,8 +54,7 @@ For example, if I have a file named `site/blog/posts/2023/hello-world.html.eex` 
 To build your site, run `mix vox.build`.
 
 To start a dev server that rebuilds the site on filesystem changes, run `mix vox.dev`.
-**Note that for now, you will have to manually reload the page you are on to see the changes.**
-Automatic reloading is on the wishlist.
+The page you have open in your browser reloads automatically after each rebuild.
 
 ### Root template
 
